@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Grocery Store - Online Kirana</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="image/favicon.PNG">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper CSS for Touch/Mouse Sliders -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         1. HEADER SECTION (Navbar, Dynamic Search, Cart, Login, Seller)
+    ============================================================ -->
+    <header class="header">
+        <!-- Logo -->
+        <a href="#home" class="logo"><i class="fas fa-shopping-basket"></i> Grocery</a>
+
+        <!-- Desktop Navigation Bar -->
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#products">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#review">Review</a>
+            <a href="#blogs">Blogs</a>
+        </nav>
+
+        <!-- Right Side Header Action Icons -->
+        <div class="icons">
+            <div class="fas fa-bars" id="menu-btn" title="Menu"></div>
+            <div class="fas fa-search" id="search-btn" title="Search Products"></div>
+            <div class="fas fa-shopping-cart" id="cart-btn" title="Shopping Cart">
+                <span id="cart-badge">0</span>
+            </div>
+            <div class="fas fa-user" id="login-btn" title="Customer Login / Signup"></div>
+            <div class="fas fa-store" id="seller-btn" title="Seller Hub & Orders" onclick="toggleSellerModal()"></div>
+        </div>
+
+        <!-- SEARCH FORM POPUP (Slide-down search) -->
+        <form class="search-form" id="search-form" onsubmit="event.preventDefault()">
+            <input type="search" id="search-box" placeholder="Search groceries, fruits, milk, atta..." onkeyup="filterLiveProducts()">
+            <label for="search-box" class="fas fa-search"></label>
+        </form>
+
+        <!-- SHOPPING CART POPUP (Side dropdown exact Groco style) -->
+        <div class="shopping-cart" id="shopping-cart">
+            <div class="cart-items-container" id="cart-items-container">
+                <!-- Javascript will inject items dynamically -->
+            </div>
+            <div class="total"> Total : <span id="cart-total-price">₹0/-</span> </div>
+            <button class="btn checkout-btn" onclick="processCheckout()">Checkout Now</button>
+            <button class="btn orders-btn" onclick="toggleOrdersModal()">My Orders</button>
+        </div>
+
+        <!-- LOGIN / REGISTER FORM POPUP (Dual Role Customer & Seller) -->
+        <form class="login-form" id="login-form" onsubmit="handleAuthSubmit(event)">
+            <h3 id="auth-title">Login Now</h3>
+
+            <!-- Role Selector -->
+            <div class="role-selector">
+                <label><input type="radio" name="authRole" value="Customer" checked onchange="updateAuthRole()"> Customer</label>
+                <label><input type="radio" name="authRole" value="Seller" onchange="updateAuthRole()"> Seller</label>
+            </div>
+
+            <input type="email" id="authEmail" placeholder="Your Email Address" class="box" required>
+            <input type="password" id="authPass" placeholder="Your Password" class="box" required>
+            
+            <p>Forget your password? <a href="javascript:void(0)" onclick="alert('Password reset link sent to your email!')">Click here</a></p>
+            <p id="toggleAuthModeText">Don't have an account? <a href="javascript:void(0)" onclick="switchAuthMode()">Create now</a></p>
+            
+            <input type="submit" value="Login Now" id="authSubmitBtn" class="btn">
+        </form>
+    </header>
+
+    <!-- ============================================================
+         2. HERO BANNER SECTION (Using image/banner-img.jpg)
+    ============================================================ -->
+    <section class="home" id="home">
+        <div class="content">
+            <h3>Fresh And <span>Organic</span> Products For You</h3>
+            <p>This Website Is Designed To Learn An Easy Way How To Create An Online Grocery Store Website.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         3. OUR FEATURES SECTION (Cards with Green Border Hover Effect)
+    ============================================================ -->
+    <section class="features" id="features">
+        <h1 class="heading"> Our <span>Features</span> </h1>
+
+        <div class="box-container">
+            <!-- Feature 1: Fresh & Organic -->
+            <div class="box">
+                <img src="image/feature-img-1.png" alt="Fresh And Organic">
+                <h3>Fresh And Organic</h3>
+                <p>100% natural and fresh organic groceries, vegetables and fruits delivered daily.</p>
+                <a href="#products" class="btn">Read More</a>
+            </div>
+
+            <!-- Feature 2: Free Delivery -->
+            <div class="box">
+                <img src="image/feature-img-2.png" alt="Free Delivery">
+                <h3>Free Delivery</h3>
+                <p>Superfast 10-30 minute contactless express delivery right at your doorstep.</p>
+                <a href="#products" class="btn">Read More</a>
+            </div>
+
+            <!-- Feature 3: Easy Payments -->
+            <div class="box">
+                <img src="image/feature-img-3.png" alt="Easy Payments">
+                <h3>Easy Payments</h3>
+                <p>Secure online payments through UPI, Cards, Net Banking and Cash on Delivery.</p>
+                <a href="#products" class="btn">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         4. OUR PRODUCTS SECTION (Dynamic Grocery Catalog)
+    ============================================================ -->
+    <section class="products" id="products">
+        <h1 class="heading"> Our <span>Products</span> </h1>
+
+        <div class="box-container" id="products-grid">
+            <!-- Injected by JavaScript dynamically -->
+        </div>
+    </section>
+
+    <!-- ============================================================
+         5. PRODUCT CATEGORIES SECTION (Interactive Touch/Mouse Slider)
+    ============================================================ -->
+    <section class="categories" id="categories">
+        <h1 class="heading"> Product <span>Categories</span> </h1>
+
+        <div class="swiper categories-slider">
+            <div class="swiper-wrapper">
+                
+                <!-- Category 1: Vegetables -->
+                <div class="swiper-slide box">
+                    <img src="image/cat-1.png" alt="Vegetables">
+                    <h3>Vegetables</h3>
+                    <p>Upto 45% Off</p>
+                    <a href="#products" class="btn" onclick="filterByCat('Vegetables')">Shop Now</a>
+                </div>
+
+                <!-- Category 2: Fresh Fruits -->
+                <div class="swiper-slide box">
+                    <img src="image/cat-2.png" alt="Fresh Fruits">
+                    <h3>Fresh Fruits</h3>
+                    <p>Upto 45% Off</p>
+                    <a href="#products" class="btn" onclick="filterByCat('Fruits')">Shop Now</a>
+                </div>
+
+                <!-- Category 3: Dairy Products -->
+                <div class="swiper-slide box">
+                    <img src="image/cat-3.png" alt="Dairy Products">
+                    <h3>Dairy Products</h3>
+                    <p>Upto 45% Off</p>
+                    <a href="#products" class="btn" onclick="filterByCat('Dairy')">Shop Now</a>
+                </div>
+
+                <!-- Category 4: Fresh Meat -->
+                <div class="swiper-slide box">
+                    <img src="image/cat-4.png" alt="Fresh Meat">
+                    <h3>Fresh Meat</h3>
+                    <p>Upto 45% Off</p>
+                    <a href="#products" class="btn" onclick="filterByCat('Meat')">Shop Now</a>
+                </div>
+
+            </div>
+            <!-- Slider Pagination Dots -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         6. CUSTOMER REVIEW SECTION (Interactive Touch/Mouse Slider)
+    ============================================================ -->
+    <section class="review" id="review">
+        <h1 class="heading"> Customer's <span>Review</span> </h1>
+
+        <div class="swiper review-slider">
+            <div class="swiper-wrapper">
+                
+                <!-- Review 1 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-1.jpeg" alt="Reviewer 1">
+                    <p>Fresh vegetables and top quality fruits! Delivery was lightning fast under 20 minutes.</p>
+                    <h3>Rahul Verma</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-2.png" alt="Reviewer 2">
+                    <p>Best grocery service in town. Reasonable pricing with fresh organic items.</p>
+                    <h3>Sneha Patel</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-3.png" alt="Reviewer 3">
+                    <p>Very easy to order, responsive customer service and hassle-free payment system.</p>
+                    <h3>Amit Sharma</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-4.jpeg" alt="Reviewer 4">
+                    <p>Packaging was top notch. Clean meat and dairy delivered with proper cooling bags.</p>
+                    <h3>Vikram Singh</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-5.png" alt="Reviewer 5">
+                    <p>App is very smooth and friendly. Saved both my time and monthly grocery budget!</p>
+                    <h3>Priya Roy</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-6.jpeg" alt="Reviewer 6">
+                    <p>Quality of potatoes and onions is farm fresh. Highly recommended grocery store!</p>
+                    <h3>Manoj Kumar</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+
+                <!-- Review 7 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-7.jpeg" alt="Reviewer 7">
+                    <p>Great discounts and coupons on big monthly grocery orders. Totally satisfied!</p>
+                    <h3>Deepak Yadav</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Review 8 -->
+                <div class="swiper-slide box">
+                    <img src="image/pic-8.jpeg" alt="Reviewer 8">
+                    <p>Express delivery guy was very polite. Dairy milk and bread were totally fresh.</p>
+                    <h3>Suresh Gupta</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Slider Pagination Dots -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         7. OUR BLOGS SECTION (Exact Layout like video)
+    ============================================================ -->
+    <section class="blogs" id="blogs">
+        <h1 class="heading"> Our <span>Blogs</span> </h1>
+
+        <div class="box-container">
+            <!-- Blog 1 -->
+            <div class="box">
+                <img src="image/blog-1.jpg" alt="Blog 1">
+                <div class="content">
+                    <div class="icons">
+                        <a href="javascript:void(0)"><i class="fas fa-user"></i> By Admin</a>
+                        <a href="javascript:void(0)"><i class="fas fa-calendar"></i> 1st May, 2026</a>
+                    </div>
+                    <h3>Fresh And Organic Vegetables And Fruits</h3>
+                    <p>Discover how organic farming preserves essential vitamins and enhances immunity.</p>
+                    <a href="javascript:void(0)" class="btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Blog 2 -->
+            <div class="box">
+                <img src="image/blog-2.jpg" alt="Blog 2">
+                <div class="content">
+                    <div class="icons">
+                        <a href="javascript:void(0)"><i class="fas fa-user"></i> By Admin</a>
+                        <a href="javascript:void(0)"><i class="fas fa-calendar"></i> 18th May, 2026</a>
+                    </div>
+                    <h3>Healthy Cooking Habits With Green Veggies</h3>
+                    <p>Learn the easiest culinary tricks to retain freshness in your daily home cooked meals.</p>
+                    <a href="javascript:void(0)" class="btn">Read More</a>
+                </div>
+            </div>
+
+            <!-- Blog 3 -->
+            <div class="box">
+                <img src="image/blog-3.jpg" alt="Blog 3">
+                <div class="content">
+                    <div class="icons">
+                        <a href="javascript:void(0)"><i class="fas fa-user"></i> By Admin</a>
+                        <a href="javascript:void(0)"><i class="fas fa-calendar"></i> 24th May, 2026</a>
+                    </div>
+                    <h3>Smart Grocery Shopping & Storage Guide</h3>
+                    <p>Tips to store perishable dairy, greens and seasonal fruits for maximum shelf life.</p>
+                    <a href="javascript:void(0)" class="btn">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         8. DETAILED 4-COLUMN FOOTER SECTION
+    ============================================================ -->
+    <section class="footer">
+        <div class="box-container">
+            
+            <!-- Column 1: Store Bio & Socials -->
+            <div class="box">
+                <h3> Grocery <i class="fas fa-shopping-basket"></i> </h3>
+                <p>Feel Free To Follow Us On Our Social Media Handles. All The Links Are Given Below.</p>
+                <div class="share">
+                    <a href="#" class="fab fa-facebook-f"></a>
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                    <a href="#" class="fab fa-linkedin"></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Contact Info -->
+            <div class="box">
+                <h3>Contact Info</h3>
+                <a href="#" class="links"> <i class="fas fa-phone"></i> +91 98765 43210 </a>
+                <a href="#" class="links"> <i class="fas fa-phone"></i> +91 91234 56789 </a>
+                <a href="#" class="links"> <i class="fas fa-envelope"></i> support@apnakirana.com </a>
+                <a href="#" class="links"> <i class="fas fa-map-marker-alt"></i> New Delhi, India - 110001 </a>
+            </div>
+
+            <!-- Column 3: Quick Links -->
+            <div class="box">
+                <h3>Quick Links</h3>
+                <a href="#home" class="links"> <i class="fas fa-arrow-right"></i> Home </a>
+                <a href="#features" class="links"> <i class="fas fa-arrow-right"></i> Features </a>
+                <a href="#products" class="links"> <i class="fas fa-arrow-right"></i> Products </a>
+                <a href="#categories" class="links"> <i class="fas fa-arrow-right"></i> Categories </a>
+                <a href="#review" class="links"> <i class="fas fa-arrow-right"></i> Review </a>
+                <a href="#blogs" class="links"> <i class="fas fa-arrow-right"></i> Blogs </a>
+            </div>
+
+            <!-- Column 4: Newsletter & Payment Options -->
+            <div class="box">
+                <h3>Newsletter</h3>
+                <p>Subscribe For Latest Updates & Discount Coupons</p>
+                <input type="email" placeholder="Your Email Address" class="email">
+                <input type="submit" value="Subscribe" class="btn">
+                <img src="image/payment.png" class="payment-img" alt="Payment Gateways">
+            </div>
+
+        </div>
+
+        <div class="credit"> Created By <span>College Project Team</span> | All Rights Reserved </div>
+    </section>
+
+    <!-- ============================================================
+         9. SELLER DASHBOARD MODAL (Add Products & Inventory Control)
+    ============================================================ -->
+    <div class="custom-modal" id="sellerModal">
+        <div class="modal-box">
+            <span class="close-modal-btn" onclick="toggleSellerModal()">&times;</span>
+            <h2><i class="fas fa-store"></i> Seller Management Portal</h2>
+            <p class="modal-desc">Add new grocery item to live store or manage inventory.</p>
+
+            <!-- Add Product Form -->
+            <form id="sellerAddForm" onsubmit="handleSellerAddProduct(event)">
+                <div class="form-row">
+                    <input type="text" id="newProdName" placeholder="Product Name (e.g. Fresh Mango)" required>
+                    <select id="newProdCategory" required>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Meat">Meat</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="number" id="newProdPrice" placeholder="Selling Price (₹)" required>
+                    <input type="number" id="newProdOldPrice" placeholder="MRP / Old Price (₹)" required>
+                </div>
+                <div class="form-row">
+                    <select id="newProdImage" required>
+                        <option value="image/product-1.png">Orange (image/product-1.png)</option>
+                        <option value="image/product-2.png">Onion (image/product-2.png)</option>
+                        <option value="image/product-3.png">Meat (image/product-3.png)</option>
+                        <option value="image/product-4.png">Cabbage (image/product-4.png)</option>
+                        <option value="image/product-5.png">Potato (image/product-5.png)</option>
+                        <option value="image/product-6.png">Avocado (image/product-6.png)</option>
+                        <option value="image/product-7.png">Carrot (image/product-7.png)</option>
+                        <option value="image/product-8.png">Green Lemon (image/product-8.png)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">+ Publish Item To Store</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         10. MY ORDERS MODAL (Customer Order History & Status)
+    ============================================================ -->
+    <div class="custom-modal" id="ordersModal">
+        <div class="modal-box">
+            <span class="close-modal-btn" onclick="toggleOrdersModal()">&times;</span>
+            <h2><i class="fas fa-box-open"></i> My Orders History</h2>
+            <div id="orders-list-content">
+                <!-- Javascript will render placed orders -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Swiper JS CDN for Slider Drag -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Custom JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
